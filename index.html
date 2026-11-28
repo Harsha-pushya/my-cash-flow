@@ -118,7 +118,7 @@
     </div>
 
     <div class="mt-20" data-aos="fade-up" data-aos-delay="600">
-      <a href="form.html" class="btn-neon">Get Started <i class="fas fa-arrow-right"></i></a>
+      <a href="form.html" class="btn-neon" id="cta-start">Get Started <i class="fas fa-arrow-right"></i></a>
     </div>
   </section>
 
@@ -150,8 +150,15 @@
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="script.js"></script>
+  <script src="js/api.js"></script>
   <script>
     AOS.init();
+    CF.me().then((user) => {
+      if (!user) return;
+      const cta = document.getElementById("cta-start");
+      cta.href = "dashboard.html";
+      cta.innerHTML = "Open Dashboard <i class=\"fas fa-arrow-right\"></i>";
+    }).catch(() => {});
   </script>
 </body>
 </html>

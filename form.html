@@ -3,124 +3,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CardFlow | Join the Elite</title>
-
-  <!-- Google Fonts -->
+  <title>CardFlow | Secure Access</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- AOS Animations -->
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <!-- Custom CSS -->
   <link rel="stylesheet" href="style.css">
-
   <style>
     body {
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
       background: radial-gradient(circle at center, #1a1a1d 0%, #0a0a0b 100%);
       margin: 0;
     }
-
-    .auth-container {
-      width: 100%;
-      max-width: 400px;
-      padding: 20px;
-    }
-
-    .form-box {
-      padding: 40px;
-      text-align: center;
-    }
-
-    .form-box h2 {
-      font-size: 2rem;
-      margin-bottom: 10px;
-      color: var(--text-primary);
-    }
-
-    .form-box p {
+    .auth-container { width: 100%; max-width: 420px; padding: 20px; }
+    .form-box { padding: 40px; text-align: center; }
+    .form-box h2 { font-size: 2rem; margin-bottom: 10px; }
+    .form-box p { color: var(--text-secondary); margin-bottom: 24px; font-size: 14px; }
+    .submit-btn { width: 100%; margin-top: 10px; }
+    .back-link { display: block; margin-top: 20px; color: var(--text-secondary); font-size: 14px; text-align: center; }
+    .back-link:hover { color: var(--accent-teal); }
+    .tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+    .tabs button {
+      flex: 1;
+      background: transparent;
+      border: 1px solid var(--glass-border);
       color: var(--text-secondary);
-      margin-bottom: 30px;
-      font-size: 14px;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
     }
-
-    .submit-btn {
-      width: 100%;
-      margin-top: 10px;
-    }
-
-    .back-link {
-      display: block;
-      margin-top: 20px;
-      color: var(--text-secondary);
-      font-size: 14px;
-      text-align: center;
-      transition: var(--transition-smooth);
-    }
-
-    .back-link:hover {
-      color: var(--accent-teal);
-    }
+    .tabs button.active { border-color: var(--accent-teal); color: var(--accent-teal); }
+    .hint { font-size: 12px; color: var(--text-secondary); text-align: left; margin-top: -8px; margin-bottom: 12px; }
   </style>
 </head>
 <body>
-
   <div class="auth-container" data-aos="zoom-in">
     <div class="glass-card form-box">
-      <h2>Welcome Back</h2>
-      <p>Enter your details to login to your account</p>
+      <h2 id="auth-title">Welcome Back</h2>
+      <p id="auth-sub">Sign in with your CardFlow account</p>
+      <div class="tabs">
+        <button type="button" id="tab-login" class="active">Login</button>
+        <button type="button" id="tab-register">Create account</button>
+      </div>
 
-      <form id="userForm">
+      <form id="loginForm">
         <div class="input-group">
-          <input type="text" id="name" placeholder="Full Name" required>
+          <input type="email" id="login-email" placeholder="Email Address" required autocomplete="email">
         </div>
         <div class="input-group">
-          <input type="email" id="email" placeholder="Email Address" required>
+          <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-neon submit-btn">Access Dashboard <i class="fas fa-chevron-right"></i></button>
+      </form>
+
+      <form id="registerForm" hidden>
+        <div class="input-group">
+          <input type="text" id="reg-name" placeholder="Full Name" required autocomplete="name">
         </div>
         <div class="input-group">
-          <input type="password" id="password" placeholder="Password" required>
+          <input type="email" id="reg-email" placeholder="Email Address" required autocomplete="email">
         </div>
         <div class="input-group">
-          <input type="number" id="cards" placeholder="Number of Cards" required>
+          <input type="password" id="reg-password" placeholder="Password" required autocomplete="new-password" minlength="10">
         </div>
-        <button type="submit" class="btn-neon submit-btn">
-          Access Dashboard <i class="fas fa-chevron-right"></i>
-        </button>
+        <p class="hint">At least 10 characters, with mixed case, numbers, or symbols.</p>
+        <div class="input-group">
+          <input type="tel" id="reg-phone" placeholder="Phone (optional)" autocomplete="tel">
+        </div>
+        <button type="submit" class="btn-neon submit-btn">Create Vault <i class="fas fa-lock"></i></button>
       </form>
 
       <a href="index.html" class="back-link">Back to Home</a>
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="script.js"></script>
+  <script src="js/api.js"></script>
   <script>
     AOS.init();
 
-    document.getElementById("userForm").addEventListener("submit", function(event) {
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    document.getElementById("tab-login").onclick = () => {
+      loginForm.hidden = false;
+      registerForm.hidden = true;
+      document.getElementById("tab-login").classList.add("active");
+      document.getElementById("tab-register").classList.remove("active");
+      document.getElementById("auth-title").textContent = "Welcome Back";
+      document.getElementById("auth-sub").textContent = "Sign in with your CardFlow account";
+    };
+    document.getElementById("tab-register").onclick = () => {
+      loginForm.hidden = true;
+      registerForm.hidden = false;
+      document.getElementById("tab-register").classList.add("active");
+      document.getElementById("tab-login").classList.remove("active");
+      document.getElementById("auth-title").textContent = "Join CardFlow";
+      document.getElementById("auth-sub").textContent = "Create a secured credit vault";
+    };
+
+    CF.me().then((user) => {
+      if (user) window.location.replace("dashboard.html");
+    }).catch(() => {});
+
+    loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
+      try {
+        const user = await CF.login({
+          email: document.getElementById("login-email").value,
+          password: document.getElementById("login-password").value,
+        });
+        UI.showNotification("Welcome back, " + user.full_name);
+        setTimeout(() => navigateTo("dashboard.html"), 600);
+      } catch (err) {
+        UI.showNotification(err.message, "error");
+      }
+    });
 
-      const name = document.getElementById("name").value;
-      const email = document.getElementById("email").value;
-      const password = document.getElementById("password").value;
-      const cards = document.getElementById("cards").value;
-
-      if(name && email && password && cards) {
-        Storage.save("name", name);
-        Storage.save("email", email);
-        Storage.save("password", password);
-        Storage.save("cards", cards);
-
-        UI.showNotification("Welcome to the vault, " + name + "!");
-
-        setTimeout(() => {
-          navigateTo("profile.html");
-        }, 1000);
+    registerForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      try {
+        const user = await CF.register({
+          full_name: document.getElementById("reg-name").value,
+          email: document.getElementById("reg-email").value,
+          password: document.getElementById("reg-password").value,
+          phone: document.getElementById("reg-phone").value || null,
+        });
+        UI.showNotification("Vault created for " + user.full_name);
+        setTimeout(() => navigateTo("dashboard.html"), 600);
+      } catch (err) {
+        UI.showNotification(err.message, "error");
       }
     });
   </script>

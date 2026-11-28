@@ -4,141 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CardFlow | Command Center</title>
-
-  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- AOS Animations -->
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <!-- Custom CSS -->
   <link rel="stylesheet" href="style.css">
-
   <style>
-    body {
-      margin: 0;
-      display: flex;
-      min-height: 100vh;
-      background-color: var(--bg-primary);
-    }
-
+    body { margin: 0; display: flex; min-height: 100vh; background-color: var(--bg-primary); }
     .sidebar {
-      width: 260px;
-      height: 100vh;
-      background-color: var(--bg-secondary);
-      border-right: 1px solid var(--glass-border);
-      position: fixed;
-      left: 0;
-      top: 0;
-      padding: 30px 20px;
-      display: flex;
-      flex-direction: column;
-      z-index: 100;
+      width: 260px; height: 100vh; background-color: var(--bg-secondary);
+      border-right: 1px solid var(--glass-border); position: fixed; left: 0; top: 0;
+      padding: 30px 20px; display: flex; flex-direction: column; z-index: 100;
     }
-
-    .sidebar h2 {
-      font-size: 1.5rem;
-      text-align: center;
-      margin-bottom: 40px;
-      color: var(--accent-teal);
-      letter-spacing: 1px;
-    }
-
-    .sidebar ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .sidebar ul li {
-      margin-bottom: 10px;
-    }
-
+    .sidebar h2 { font-size: 1.5rem; text-align: center; margin-bottom: 40px; color: var(--accent-teal); }
+    .sidebar ul { list-style: none; padding: 0; flex: 1; display: flex; flex-direction: column; }
+    .sidebar ul li { margin-bottom: 10px; }
     .sidebar ul li a {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      padding: 12px 15px;
-      color: var(--text-secondary);
-      border-radius: 12px;
-      transition: var(--transition-smooth);
-      font-weight: 500;
+      display: flex; align-items: center; gap: 15px; padding: 12px 15px;
+      color: var(--text-secondary); border-radius: 12px; font-weight: 500;
     }
-
     .sidebar ul li a:hover, .sidebar ul li a.active {
-      background: var(--glass-bg);
-      color: var(--accent-teal);
-      box-shadow: inset 0 0 0 1px var(--glass-border);
+      background: var(--glass-bg); color: var(--accent-teal); box-shadow: inset 0 0 0 1px var(--glass-border);
     }
-
-    .sidebar ul li a i {
-      width: 20px;
-      text-align: center;
-    }
-
-    .main-content {
-      margin-left: 260px;
-      flex: 1;
-      padding: 40px;
-      animation: fadeIn 0.5s ease;
-    }
-
-    .dashboard-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 40px;
-    }
-
-    .dashboard-header h1 {
-      font-size: 2rem;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 25px;
-      margin-bottom: 40px;
-    }
-
-    .stat-card {
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .stat-label {
-      color: var(--text-secondary);
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .stat-value {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .quick-links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 25px;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateX(20px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    .user-welcome {
-        font-size: 1.1rem;
-        color: var(--text-secondary);
+    .sidebar ul li a i { width: 20px; text-align: center; }
+    .main-content { margin-left: 260px; flex: 1; padding: 40px; }
+    .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; margin-bottom: 40px; }
+    .stat-card { padding: 30px; display: flex; flex-direction: column; gap: 10px; }
+    .stat-label { color: var(--text-secondary); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+    .stat-value { font-size: 1.8rem; font-weight: 700; }
+    .quick-links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+    .user-welcome { font-size: 1.1rem; color: var(--text-secondary); }
+    .tx-mini { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--glass-border); }
+    @media (max-width: 800px) {
+      .sidebar { position: relative; width: 100%; height: auto; }
+      .main-content { margin-left: 0; }
+      body { flex-direction: column; }
     }
   </style>
 </head>
 <body>
-
   <div class="sidebar">
     <h2>CardFlow</h2>
     <ul>
@@ -147,7 +51,7 @@
       <li><a href="transactions.html"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
       <li><a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
       <li style="margin-top: auto;"><a href="index.html"><i class="fas fa-info-circle"></i> About Us</a></li>
-      <li><a href="index.html" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      <li><a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
     </ul>
   </div>
 
@@ -155,7 +59,7 @@
     <div class="dashboard-header">
       <div>
         <h1>Welcome, <span id="user-name" style="color: var(--accent-teal);">User</span></h1>
-        <p class="user-welcome">Here is your account overview</p>
+        <p class="user-welcome">Live credit overview for your vault</p>
       </div>
       <div class="user-badge glass-card" style="padding: 10px 20px; border-radius: 30px;">
         <i class="fas fa-crown" style="color: gold;"></i> Premium User
@@ -165,53 +69,83 @@
     <div class="stats-grid">
       <div class="glass-card stat-card" data-aos="fade-up">
         <span class="stat-label">Total Cards</span>
-        <span class="stat-value" id="total-cards">0</span>
+        <span class="stat-value" id="total-cards">—</span>
       </div>
       <div class="glass-card stat-card" data-aos="fade-up" data-aos-delay="100">
         <span class="stat-label">Available Credit</span>
-        <span class="stat-value">₹4,50,000</span>
+        <span class="stat-value" id="available-credit">—</span>
       </div>
       <div class="glass-card stat-card" data-aos="fade-up" data-aos-delay="200">
         <span class="stat-label">Monthly Spend</span>
-        <span class="stat-value">₹12,400</span>
+        <span class="stat-value" id="monthly-spend">—</span>
       </div>
+      <div class="glass-card stat-card" data-aos="fade-up" data-aos-delay="300">
+        <span class="stat-label">Utilization</span>
+        <span class="stat-value" id="utilization">—</span>
+      </div>
+    </div>
+
+    <h2 class="mb-20">Recent Activity</h2>
+    <div class="glass-card" style="padding: 24px; margin-bottom: 32px;" id="recent-box">
+      <p style="color: var(--text-secondary);">Loading ledger…</p>
     </div>
 
     <h2 class="mb-20">Quick Actions</h2>
     <div class="quick-links-grid">
-      <div class="glass-card" style="padding: 30px; text-align: center;" data-aos="fade-up" data-aos-delay="300">
+      <div class="glass-card" style="padding: 30px; text-align: center;" data-aos="fade-up">
         <i class="fas fa-plus-circle" style="font-size: 2rem; color: var(--accent-teal); margin-bottom: 15px;"></i>
         <h3>Add New Card</h3>
-        <p class="mb-20">Expand your vault by adding a new credit card.</p>
+        <p class="mb-20">Encrypt and vault a card with Luhn checks.</p>
         <a href="mycards.html" class="btn-neon">Add Card</a>
       </div>
-
-      <div class="glass-card" style="padding: 30px; text-align: center;" data-aos="fade-up" data-aos-delay="400">
+      <div class="glass-card" style="padding: 30px; text-align: center;" data-aos="fade-up">
         <i class="fas fa-receipt" style="font-size: 2rem; color: var(--accent-purple); margin-bottom: 15px;"></i>
         <h3>View Ledger</h3>
-        <p class="mb-20">Deep dive into your recent transaction history.</p>
+        <p class="mb-20">Real-time charges, refunds, and bill payments.</p>
         <a href="transactions.html" class="btn-neon" style="border-color: var(--accent-purple); color: var(--accent-purple);">View History</a>
       </div>
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="script.js"></script>
+  <script src="js/api.js"></script>
   <script>
     AOS.init();
 
-    document.getElementById("user-name").textContent = Storage.get("name") || "Guest";
-    document.getElementById("total-cards").textContent = Storage.get("cards") || "0";
-
-    function logout() {
-        UI.showNotification("Logging out...");
-        setTimeout(() => {
-            Storage.clear();
-            navigateTo("index.html");
-        }, 1000);
+    async function logout(e) {
+      e.preventDefault();
+      await CF.logout();
+      UI.showNotification("Logged out");
+      navigateTo("index.html");
     }
+    document.getElementById("logout-link").addEventListener("click", logout);
+
+    async function loadDashboard() {
+      const user = await CF.requireAuth();
+      if (!user) return;
+      const data = await CF.dashboard();
+      document.getElementById("user-name").textContent = data.full_name;
+      document.getElementById("total-cards").textContent = data.total_cards;
+      document.getElementById("available-credit").textContent = CF.inr(data.available_credit);
+      document.getElementById("monthly-spend").textContent = CF.inr(data.monthly_spend);
+      document.getElementById("utilization").textContent = data.utilization_percent + "%";
+      const box = document.getElementById("recent-box");
+      if (!data.recent_transactions.length) {
+        box.innerHTML = "<p style='color:var(--text-secondary)'>No transactions yet. Log a charge or add a card.</p>";
+        return;
+      }
+      box.innerHTML = data.recent_transactions.map((tx) => {
+        const sign = tx.tx_type === "payment" || tx.tx_type === "refund" ? "+" : "-";
+        return `<div class="tx-mini"><span>${CF.escapeHtml(tx.merchant)}</span><strong>${sign} ${CF.inr(tx.amount)}</strong></div>`;
+      }).join("");
+    }
+
+    loadDashboard().catch((err) => UI.showNotification(err.message, "error"));
+    CF.connectLive((evt) => {
+      if (evt.event === "transaction" || evt.event === "payment") loadDashboard();
+      if (evt.event === "notification") UI.showNotification(evt.title);
+    });
   </script>
 </body>
 </html>

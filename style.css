@@ -87,7 +87,9 @@ a {
     position: relative;
 }
 
-.input-group input {
+.input-group input,
+.input-group select,
+select {
     width: 100%;
     padding: 12px 16px;
     background: rgba(0, 0, 0, 0.3);
@@ -97,6 +99,26 @@ a {
     font-size: 16px;
     transition: var(--transition-smooth);
 }
+
+.notification {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 2000;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: rgba(0, 255, 163, 0.15);
+    border: 1px solid var(--accent-emerald);
+    color: var(--text-primary);
+    max-width: 360px;
+}
+
+.notification.error {
+    background: rgba(255, 77, 77, 0.15);
+    border-color: #ff4d4d;
+}
+
+.notification.fade-out { opacity: 0; transition: opacity 0.4s ease; }
 
 .input-group input:focus {
     outline: none;
