@@ -13,7 +13,7 @@
     },
     {
       "src": "/api/(.*)",
-      "dest": "https://your-backend-api.onrender.com/api/$1"
+      "dest": "https://my-cash-flow-2.onrender.com"
     },
     {
       "src": "/(.*)",
